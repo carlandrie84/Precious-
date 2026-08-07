@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Laughs for Precious</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #3b82f6;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #f3f4f6;
+    }
+
+    .joke-setup {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #38bdf8;
+      margin-bottom: 1rem;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .joke-punchline {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #4ade80;
+      min-height: 50px;
+      margin-bottom: 1.5rem;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .joke-punchline.visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      flex: 1;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    button.secondary {
+      background-color: #334155;
+    }
+
+    button.secondary:hover {
+      background-color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge" id="joke-counter">Joke 1 of 10</div>
+    <h1>Reserved for Precious 😂</h1>
+
+    <div class="joke-setup" id="setup">Loading...</div>
+    <div class="joke-punchline" id="punchline">...</div>
+
+    <div class="btn-container">
+      <button class="secondary" id="reveal-btn" onclick="revealPunchline()">Reveal Answer</button>
+      <button id="next-btn" onclick="nextJoke()">Next Joke</button>
+    </div>
+  </div>
+
+  <script>
+    const jokes = [
+      {
+        setup: "Why don't scientists trust atoms?",
+        punchline: "Because they make up everything!"
+      },
+      {
+        setup: "Why did the scarecrow win an award?",
+        punchline: "Because he was outstanding in his field!"
+      },
+      {
+        setup: "What do you call a fake noodle?",
+        punchline: "An impasta!"
+      },
+      {
+        setup: "Why don't skeletons fight each other?",
+        punchline: "They don't have the guts!"
+      },
+      {
+        setup: "What do you call a sleeping bull?",
+        punchline: "A bulldozer!"
+      },
+      {
+        setup: "Why did the bicycle fall over?",
+        punchline: "Because it was two tired!"
+      },
+      {
+        setup: "What do you call a bear with no teeth?",
+        punchline: "A gummy bear!"
+      },
+      {
+        setup: "Why did the tomato turn red?",
+        punchline: "Because it saw the salad dressing!"
+      },
+      {
+        setup: "What is orange and sounds like a parrot?",
+        punchline: "A carrot!"
+      },
+      {
+        setup: "Why couldn't the pony sing a solo?",
+        punchline: "Because she was a little hoarse!"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function renderJoke() {
+      const counter = document.getElementById('joke-counter');
+      const setup = document.getElementById('setup');
+      const punchline = document.getElementById('punchline');
+      const revealBtn = document.getElementById('reveal-btn');
+
+      counter.innerText = `Joke ${currentIndex + 1} of ${jokes.length}`;
+      setup.innerText = jokes[currentIndex].setup;
+      punchline.innerText = jokes[currentIndex].punchline;
+      
+      punchline.classList.remove('visible');
+      revealBtn.style.display = 'block';
+    }
+
+    function revealPunchline() {
+      const punchline = document.getElementById('punchline');
+      const revealBtn = document.getElementById('reveal-btn');
+      
+      punchline.classList.add('visible');
+      revealBtn.style.display = 'none';
+    }
+
+    function nextJoke() {
+      currentIndex = (currentIndex + 1) % jokes.length;
+      renderJoke();
+    }
+
+    // Initialize initial joke
+    renderJoke();
+  </script>
+</body>
+</html>
